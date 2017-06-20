@@ -35,5 +35,5 @@
     <string name="pause_title">Pausa...</string>
     <string name="recording_title">Registrando</string>
     <string name="open_recording_folder">Apri la cartella delle registrazioni</string>
-    <string name="recording_list_is_empty">La lista delle registrazioni è vuota\n\nClicca Registra per iniziiare a registrare</string>
+    <string name="recording_list_is_empty">La lista delle registrazioni è vuota\n\nClicca Registra per iniziare a registrare</string>
 </resources>
