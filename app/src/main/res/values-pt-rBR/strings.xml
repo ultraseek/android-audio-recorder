@@ -1,70 +1,108 @@
 <resources>
-    <string name="app_name">Gravador de Áudio</string>
+    <string name="app_name">Audio Recorder</string>
 
     <string-array name="sample_rate_text">
         <item>48 kHz</item>
         <item>44.1 kHz (CD)</item>
         <item>32 kHz</item>
         <item>22 kHz</item>
-        <item>16 kHz (padrão)</item>
+        <item>16 kHz (default)</item>
         <item>11 kHz</item>
-        <item>8 kHz (ligação de tel.)</item>
+        <item>8 kHz (telephone)</item>
+    </string-array>
+
+    <string-array name="sample_rate_values">
+        <item>48000</item>
+        <item>44100</item>
+        <item>32000</item>
+        <item>22050</item>
+        <item>16000</item>
+        <item>11025</item>
+        <item>8000</item>
     </string-array>
 
     <string-array name="source_text">
-        <item>Mic</item>
-        <item>Unprocessed</item>
+        <item>Microfone</item>
+        <item>Direto</item>
         <item>Bluetooth</item>
     </string-array>
 
+    <string-array name="source_values">
+        <item>@string/source_mic</item>
+        <item>@string/source_raw</item>
+        <item>@string/source_bluetooth</item>
+    </string-array>
+
     <string-array name="themes_text">
-        <item>Claro</item>
-        <item>Escuro</item>
+        <item>Tema claro</item>
+        <item>Tema escuro</item>
+    </string-array>
+
+    <string-array name="themes_values">
+        <item>@string/Theme_Light</item>
+        <item>@string/Theme_Dark</item>
     </string-array>
 
     <string-array name="channels_text">
-        <item>Mono (padrão)</item>
-        <item>Estéreo</item>
+        <item>Mono (predefinição)</item>
+        <item>Stereo</item>
     </string-array>
 
-    <string name="no_folder_app">Não foi encontrado um aplicativo para explorar arquivos</string>
-    <string name="hold_by_call">pausado (chamada atendida)</string>
+    <string-array name="channels_values">
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+
+    <string-array name="format_text">
+        <item>2017-02-01 09.08.01.wav</item>
+        <item>1487926249.wav</item>
+        <item>20170528T043902.wav</item>
+    </string-array>
+
+    <string-array name="format_values" formatted="false">
+        <item>%s</item>
+        <item>%T</item>
+        <item>%I</item>
+    </string-array>
+
+    <string name="no_folder_app">Não está instalada uma aplicação para visualizar pastas</string>
+    <string name="hold_by_call">pausa (espera por chamada)</string>
     <string name="recording_status_recording">gravando</string>
     <string name="recording_status_encoding">codificando</string>
-    <string name="recording_status_pause">pausado</string>
-    <string name="recording_status_edit">editando</string>
-    <string name="confirm_cancel">Confirme o cancelamento</string>
+    <string name="recording_status_pause">pausa</string>
+    <string name="recording_status_edit">editar</string>
+    <string name="confirm_cancel">Confirma cancela</string>
     <string name="encoding_title">Codificando...</string>
+    <string name="pause_title">Pausa...</string>
     <string name="recording_title">Gravando</string>
-    <string name="pause_title">Pausado...</string>
-    <string name="open_recording_folder">Abrir pasta das gravações</string>
-    <string name="recording_list_is_empty">A lista de gravações está vazia\n\nToque no ícone de microfone para começar a gravar</string>
-    <string name="record_button">Record</string>
-    <string name="cut_button">Cut</string>
-    <string name="stop_button">Stop</string>
-    <string name="cancel_button">Cancel</string>
-    <string name="pause_button">Pause</string>
+    <string name="open_recording_folder">Abrir pasta de gravações</string>
+    <string name="recording_list_is_empty">A lista de gravações está vazia\n\nPrima Gravar para iniciar uma gravação</string>
+    <string name="record_button">Gravar</string>
+    <string name="cut_button">Cortar</string>
+    <string name="stop_button">Parar</string>
+    <string name="cancel_button">Cancelar</string>
+    <string name="pause_button">Pausa</string>
 
-    <string name="pref_storage_title">Destino das gravações</string>
+    <string name="pref_storage_title">Caminho do armazenamento</string>
     <string name="pref_rate_title">Taxa de amostragem</string>
-    <string name="pref_encoding_title">Codificação</string>
-    <string name="pref_encoding_summary">Formato de saída do arquivo (.wav, .mp3, etc.)</string>
+    <string name="pref_encoding_title">Codificando</string>
+    <string name="pref_encoding_summary">Formato ficheiro (.wav, .m4a, ...)</string>
     <string name="pref_mode_title">Modo</string>
-    <string name="pref_mode_summary">Canais a gravar</string>
-    <string name="pref_nameformat_title">Formato do nome de arquivo</string>
-    <string name="pref_pausecalls_title">Pausar durante chamadas</string>
-    <string name="pref_pausecalls_summary">e voltar a gravar quando a chamada for desligada</string>
-    <string name="pref_silence_title">Modo silencioso</string>
-    <string name="pref_silence_summary">Silenciar o aparelho durante a gravação</string>
-    <string name="pref_lockscreen_title">Controle da tela bloqueada</string>
-    <string name="pref_lockscreen_summary">Mostrar controles quando a tela estiver bloqueada</string>
-    <string name="pref_theme_title">Tema do app</string>
-    <string name="pref_theme_summary">Definir o tema (claro ou escuro)</string>
-    <string name="pref_application">Application</string>
-    <string name="pref_recordings">Recordings</string>
-    <string name="pref_fly_title">Encoding on Fly</string>
-    <string name="pref_fly_summary">Encoding on fly disable editing, and crash recovery</string>
-    <string name="hold_by_bluetooth">pause (bluetooth disconnected)</string>
-    <string name="menu_search">Search</string>
-    <string name="save_as_wav">Save as WAV</string>
+    <string name="pref_mode_summary">Canais de gravação</string>
+    <string name="pref_nameformat_title">Formato do nome</string>
+    <string name="pref_pausecalls_title">Pausa durante chamadas</string>
+    <string name="pref_pausecalls_summary">Para gravação quando atende chamada e continua quando desliga</string>
+    <string name="pref_silence_title">Modo de silêncio</string>
+    <string name="pref_silence_summary">Dispositivo em silêncio total \'modo de silêncio\' quando está a gravar</string>
+    <string name="pref_lockscreen_title">Controlos no ecrã de bloqueio</string>
+    <string name="pref_lockscreen_summary">Mostrar controlos quando o telefone está bloqueado</string>
+    <string name="pref_theme_title">Tema da applicação</string>
+    <string name="pref_theme_summary">Define tema da aplicação (escuro / claro)</string>
+    <string name="pref_application">Aplicação</string>
+    <string name="pref_recordings">Gravações</string>
+    <string name="pref_fly_title">Codificação em tempo real</string>
+    <string name="pref_fly_summary">A codificação em tempo real não permite edição e recuperação em caso de falha</string>
+    <string name="hold_by_bluetooth">pausa (bluetooth desligado)</string>
+    <string name="menu_search">Procura</string>
+    <string name="save_as_wav">Gravar como WAV</string>
 </resources>
