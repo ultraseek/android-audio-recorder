@@ -18,6 +18,7 @@
 
     <string-array name="source_text">
         <item>Микрофон</item>
+        <item>Voice recognition</item>
         <item>Необработанный</item>
         <item>Bluetooth</item>
     </string-array>

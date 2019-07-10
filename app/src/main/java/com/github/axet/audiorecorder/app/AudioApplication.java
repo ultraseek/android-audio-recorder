@@ -122,11 +122,15 @@ public class AudioApplication extends com.github.axet.audiolibrary.app.MainAppli
 
             int user;
 
-            if (shared.getString(AudioApplication.PREFERENCE_SOURCE, context.getString(R.string.source_mic)).equals(context.getString(R.string.source_raw))) {
+            String preferenceSource = shared.getString(AudioApplication.PREFERENCE_SOURCE,
+                context.getString(R.string.source_mic));
+            if (preferenceSource.equals(context.getString(R.string.source_raw))) {
                 if (Sound.isUnprocessedSupported(context))
                     user = MediaRecorder.AudioSource.UNPROCESSED;
                 else
                     user = MediaRecorder.AudioSource.VOICE_RECOGNITION;
+            } else if (preferenceSource.equals(context.getString(R.string.source_voice_recognition))) {
+                user = MediaRecorder.AudioSource.VOICE_RECOGNITION;
             } else {
                 user = MediaRecorder.AudioSource.MIC;
             }

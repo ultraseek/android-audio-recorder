@@ -13,6 +13,7 @@
 
     <string-array name="source_text">
         <item>麥克風</item>
+        <item>Voice recognition</item>
         <item>未處理</item>
         <item>藍牙</item>
     </string-array>
