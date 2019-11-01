@@ -10,11 +10,13 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Rect;
 import android.media.AudioFormat;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Message;
 import android.preference.PreferenceManager;
+import android.provider.MediaStore;
 import android.support.v4.media.session.MediaButtonReceiver;
 import android.support.v4.media.session.MediaSessionCompat;
 import android.support.v4.media.session.PlaybackStateCompat;
@@ -83,6 +85,8 @@ public class RecordingActivity extends AppCompatThemeActivity {
     MediaSessionCompat msc;
 
     boolean start = true; // do we need to start recording immidiatly?
+    boolean startedFromAnotherApp = false;
+    Uri resultUri = null;
 
     long editSample = -1; // current cut position in mono samples, stereo = editSample * 2
 
@@ -491,6 +495,7 @@ public class RecordingActivity extends AppCompatThemeActivity {
                     encoding(new Runnable() {
                         @Override
                         public void run() {
+                            resultUri = recording.targetUri;
                             finish();
                         }
                     });
@@ -508,6 +513,9 @@ public class RecordingActivity extends AppCompatThemeActivity {
         }
         if (a != null && a.equals(ERROR))
             muted = new ErrorDialog(this, intent.getStringExtra("msg")).setTitle(intent.getStringExtra("title")).show();
+        if (a != null && a.equals(MediaStore.Audio.Media.RECORD_SOUND_ACTION)) {
+            startedFromAnotherApp = true;
+        }
     }
 
     @Override
@@ -1013,8 +1021,18 @@ public class RecordingActivity extends AppCompatThemeActivity {
 
     @Override
     public void finish() {
-        super.finish();
-        MainActivity.startActivity(this);
+        if (!startedFromAnotherApp) {
+            super.finish();
+            MainActivity.startActivity(this);
+        } else {
+            if (resultUri != null) {
+                setResult(Activity.RESULT_OK, new Intent().setData(resultUri));
+                resultUri = null;
+            } else {
+                setResult(RESULT_CANCELED);
+            }
+            super.finish();
+        }
     }
 
     public void headset(boolean b, final boolean recording) {
