@@ -39,8 +39,6 @@ public class RecordingSourcePreferenceCompat extends com.github.axet.audiolibrar
     }
 
     public boolean isSourceSupported(String s) {
-        if (s.equals(AudioApplication.PREFERENCE_SOURCE_RAW) && !Sound.isUnprocessedSupported(getContext()))
-            return false;
         if (s.equals(AudioApplication.PREFERENCE_SOURCE_INTERNAL) && Build.VERSION.SDK_INT < 29)
             return false;
         AudioManager am = (AudioManager) getContext().getSystemService(Context.AUDIO_SERVICE);
