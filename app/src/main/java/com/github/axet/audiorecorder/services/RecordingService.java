@@ -177,11 +177,11 @@ public class RecordingService extends PersistentService {
 
                         PendingIntent pe = PendingIntent.getBroadcast(context, 0,
                                 new Intent(RecordingActivity.PAUSE_BUTTON),
-                                PendingIntent.FLAG_UPDATE_CURRENT);
+                                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 
                         PendingIntent re = PendingIntent.getBroadcast(context, 0,
                                 new Intent(RecordingActivity.PAUSE_BUTTON),
-                                PendingIntent.FLAG_UPDATE_CURRENT);
+                                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 
                         if (stop) { // service exiting
                             builder.setViewVisibility(R.id.notification_pause, View.GONE);

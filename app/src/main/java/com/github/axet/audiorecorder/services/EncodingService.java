@@ -151,7 +151,7 @@ public class EncodingService extends PersistentService {
                         builder = new RemoteNotificationCompat.Low(context, R.layout.notifictaion);
                         builder.setViewVisibility(R.id.notification_record, View.VISIBLE);
                         builder.setViewVisibility(R.id.notification_pause, View.GONE);
-                        main = PendingIntent.getActivity(context, 0, new Intent(context, MainActivity.class), PendingIntent.FLAG_UPDATE_CURRENT);
+                        main = PendingIntent.getActivity(context, 0, new Intent(context, MainActivity.class), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 
                         builder.setViewVisibility(R.id.notification_pause, View.GONE);
                         builder.setViewVisibility(R.id.notification_record, View.GONE);

@@ -65,6 +65,7 @@ import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
 import java.nio.ShortBuffer;
+import java.util.concurrent.Executor;
 
 public class RecordingActivity extends AppCompatThemeActivity {
     public static final String TAG = RecordingActivity.class.getSimpleName();
@@ -410,7 +411,7 @@ public class RecordingActivity extends AppCompatThemeActivity {
                 if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_PHONE_STATE) == PackageManager.PERMISSION_GRANTED) {
                     try {
                         Class TelephonyManager = TelephonyManager.class;
-                        Class CallStateListener = Class.forName("TelephonyCallback.CallStateListener");
+                        Class CallStateListener = Class.forName("android.telephony.TelephonyCallback$CallStateListener");
                         InvocationHandler e = new InvocationHandler() {
                             public void onCallStateChanged(int state) {
                                 pscl.onCallStateChanged(state, "");
@@ -426,14 +427,10 @@ public class RecordingActivity extends AppCompatThemeActivity {
                                 return null;
                             }
                         };
-                        TelephonyManager.getDeclaredMethod("registerTelephonyCallback", CallStateListener).invoke(tm, getMainExecutor(), Proxy.newProxyInstance(CallStateListener.getClassLoader(), new Class[]{CallStateListener}, e));
-                    } catch (ClassNotFoundException e) {
-                        throw new RuntimeException(e);
-                    } catch (InvocationTargetException e) {
-                        throw new RuntimeException(e);
-                    } catch (IllegalAccessException e) {
-                        throw new RuntimeException(e);
-                    } catch (NoSuchMethodException e) {
+                        Class TelephonyCallback = Class.forName("android.telephony.TelephonyCallback");
+                        TelephonyManager.getDeclaredMethod("registerTelephonyCallback", Executor.class, TelephonyCallback).invoke(tm, getMainExecutor(), Proxy.newProxyInstance(CallStateListener.getClassLoader(), new Class[]{CallStateListener}, e));
+                    } catch (ClassNotFoundException | InvocationTargetException |
+                             IllegalAccessException | NoSuchMethodException e) {
                         throw new RuntimeException(e);
                     }
                 }
