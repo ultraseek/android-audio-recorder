@@ -7,6 +7,7 @@ import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
 import android.graphics.Rect;
 import android.media.AudioFormat;
 import android.media.MediaRecorder;
@@ -17,6 +18,7 @@ import android.os.Handler;
 import android.os.Message;
 import android.preference.PreferenceManager;
 import android.provider.MediaStore;
+import android.support.v4.content.ContextCompat;
 import android.support.v7.app.AlertDialog;
 import android.support.v7.view.WindowCallbackWrapper;
 import android.telephony.PhoneStateListener;
@@ -58,6 +60,10 @@ import com.github.axet.audiorecorder.services.EncodingService;
 import com.github.axet.audiorecorder.services.RecordingService;
 
 import java.io.File;
+import java.lang.reflect.InvocationHandler;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.lang.reflect.Proxy;
 import java.nio.ShortBuffer;
 
 public class RecordingActivity extends AppCompatThemeActivity {
@@ -400,7 +406,40 @@ public class RecordingActivity extends AppCompatThemeActivity {
         final SharedPreferences shared = PreferenceManager.getDefaultSharedPreferences(this);
         if (shared.getBoolean(AudioApplication.PREFERENCE_CALL, false)) {
             TelephonyManager tm = (TelephonyManager) this.getSystemService(Context.TELEPHONY_SERVICE);
-            tm.listen(pscl, PhoneStateListener.LISTEN_CALL_STATE);
+            if (Build.VERSION.SDK_INT >= 31 && getApplicationInfo().targetSdkVersion >= 31) {
+                if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_PHONE_STATE) == PackageManager.PERMISSION_GRANTED) {
+                    try {
+                        Class TelephonyManager = TelephonyManager.class;
+                        Class CallStateListener = Class.forName("TelephonyCallback.CallStateListener");
+                        InvocationHandler e = new InvocationHandler() {
+                            public void onCallStateChanged(int state) {
+                                pscl.onCallStateChanged(state, "");
+                            }
+
+                            @Override
+                            public Object invoke(Object o, Method method, Object[] objects) throws Throwable {
+                                switch (method.getName()) {
+                                    case "onCallStateChanged":
+                                        onCallStateChanged((int) objects[0]);
+                                        break;
+                                }
+                                return null;
+                            }
+                        };
+                        TelephonyManager.getDeclaredMethod("registerTelephonyCallback", CallStateListener).invoke(tm, getMainExecutor(), Proxy.newProxyInstance(CallStateListener.getClassLoader(), new Class[]{CallStateListener}, e));
+                    } catch (ClassNotFoundException e) {
+                        throw new RuntimeException(e);
+                    } catch (InvocationTargetException e) {
+                        throw new RuntimeException(e);
+                    } catch (IllegalAccessException e) {
+                        throw new RuntimeException(e);
+                    } catch (NoSuchMethodException e) {
+                        throw new RuntimeException(e);
+                    }
+                }
+            } else {
+                tm.listen(pscl, PhoneStateListener.LISTEN_CALL_STATE);
+            }
         }
 
         final View cancel = findViewById(R.id.recording_cancel);

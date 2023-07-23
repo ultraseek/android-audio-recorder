@@ -173,7 +173,7 @@ public class RecordingService extends PersistentService {
                         main = PendingIntent.getBroadcast(context, 0, new Intent(SHOW_ACTIVITY)
                                         .putExtra("targetFile", targetFile)
                                         .putExtra("recroding", recording),
-                                PendingIntent.FLAG_UPDATE_CURRENT);
+                                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 
                         PendingIntent pe = PendingIntent.getBroadcast(context, 0,
                                 new Intent(RecordingActivity.PAUSE_BUTTON),
