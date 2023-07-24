@@ -440,9 +440,8 @@ public class RecordingActivity extends AppCompatThemeActivity {
         receiver.registerReceiver(this);
 
         final SharedPreferences shared = PreferenceManager.getDefaultSharedPreferences(this);
-        if (shared.getBoolean(AudioApplication.PREFERENCE_CALL, false)) {
+        if (shared.getBoolean(AudioApplication.PREFERENCE_CALL, false))
             pscl.create();
-        }
 
         final View cancel = findViewById(R.id.recording_cancel);
         cancel.setOnClickListener(new View.OnClickListener() {
