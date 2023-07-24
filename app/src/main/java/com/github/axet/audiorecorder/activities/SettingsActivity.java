@@ -148,10 +148,6 @@ public class SettingsActivity extends AppCompatSettingsThemeActivity implements 
                 s.setStorageAccessFramework(this, RESULT_STORAGE);
 
             SwitchPreferenceCompat p = (SwitchPreferenceCompat) pm.findPreference(AudioApplication.PREFERENCE_CALL);
-            if (Build.VERSION.SDK_INT >= 31 && context.getApplicationInfo().targetSdkVersion >= 31) {
-                p.setVisible(false); // TODO: disable until registerTelephonyCallback fixed
-                p.setChecked(false);
-            }
             p.setOnPreferenceChangeListener(new Preference.OnPreferenceChangeListener() {
                 @Override
                 public boolean onPreferenceChange(Preference preference, Object newValue) {
