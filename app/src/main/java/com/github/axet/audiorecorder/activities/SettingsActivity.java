@@ -217,7 +217,7 @@ public class SettingsActivity extends AppCompatSettingsThemeActivity implements 
             SilencePreferenceCompat silent = (SilencePreferenceCompat) findPreference(AudioApplication.PREFERENCE_SILENT);
             silent.onResume();
             Preference controls = findPreference(AudioApplication.PREFERENCE_CONTROLS);
-            if (Build.VERSION.SDK_INT < 21)
+            if (Build.VERSION.SDK_INT < 21 || Build.VERSION.SDK_INT > 30)
                 controls.setVisible(false);
         }
     }

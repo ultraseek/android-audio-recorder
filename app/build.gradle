@@ -9,8 +9,8 @@ android {
         applicationId "com.github.axet.audiorecorder"
         minSdkVersion 9
         targetSdkVersion 31
-        versionCode 374
-        versionName "3.5.18"
+        versionCode 375
+        versionName "3.5.19"
     }
     signingConfigs {
         release {
