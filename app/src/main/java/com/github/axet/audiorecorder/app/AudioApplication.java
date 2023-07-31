@@ -96,7 +96,7 @@ public class AudioApplication extends com.github.axet.audiolibrary.app.MainAppli
     void show(String title, String text) {
         PendingIntent main = PendingIntent.getService(this, 0,
                 new Intent(this, MainActivity.class),
-                PendingIntent.FLAG_UPDATE_CURRENT);
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         RemoteNotificationCompat.Builder builder = new RemoteNotificationCompat.Builder(this, R.layout.notifictaion);
         builder.setViewVisibility(R.id.notification_record, View.GONE);
         builder.setViewVisibility(R.id.notification_pause, View.GONE);
