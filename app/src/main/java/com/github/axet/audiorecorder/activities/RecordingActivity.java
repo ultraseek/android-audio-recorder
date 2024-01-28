@@ -416,10 +416,10 @@ public class RecordingActivity extends AppCompatThemeActivity {
                                     recording.e.close();
                                     recording.e = null;
                                 }
-                                Storage.delete(RecordingActivity.this, recording.targetUri);
-                            } catch (RuntimeException | IOException e) {
+                            } catch (RuntimeException e) {
                                 Error(e);
                             }
+                            Storage.delete(RecordingActivity.this, recording.targetUri);
                         }
                         Storage.delete(recording.storage.getTempRecording());
                         finish();

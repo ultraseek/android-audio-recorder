@@ -209,7 +209,7 @@ public class EncodingStorage extends HashMap<File, EncodingStorage.Info> {
                             .putExtra("info", info.save().toString())
                             .putExtra("e", encoder.getException());
                     Post(ERROR, intent);
-                } catch (JSONException | IOException e) {
+                } catch (JSONException e) {
                     throw new RuntimeException(e);
                 }
             }
