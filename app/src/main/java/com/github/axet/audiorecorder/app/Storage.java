@@ -10,6 +10,8 @@ import android.preference.PreferenceManager;
 import com.github.axet.androidlibrary.services.StorageProvider;
 
 import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
@@ -135,7 +137,7 @@ public class Storage extends com.github.axet.audiolibrary.app.Storage {
     }
 
     @Override
-    public void migrateLocalStorage() {
+    public void migrateLocalStorage() throws IOException {
         super.migrateLocalStorage();
         deleteTmp();
     }

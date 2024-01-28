@@ -54,6 +54,7 @@ import com.github.axet.audiorecorder.services.RecordingService;
 import org.json.JSONException;
 
 import java.io.File;
+import java.io.IOException;
 
 public class MainActivity extends AppCompatThemeActivity {
     public final static String TAG = MainActivity.class.getSimpleName();
@@ -636,7 +637,7 @@ public class MainActivity extends AppCompatThemeActivity {
                 if (Storage.permitted(MainActivity.this, permissions)) {
                     try {
                         storage.migrateLocalStorage();
-                    } catch (RuntimeException e) {
+                    } catch (RuntimeException | IOException e) {
                         ErrorDialog.Error(MainActivity.this, e);
                     }
                     recordings.load(false, null);
