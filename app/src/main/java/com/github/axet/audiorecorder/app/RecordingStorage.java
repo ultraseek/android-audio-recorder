@@ -1,6 +1,5 @@
 package com.github.axet.audiorecorder.app;
 
-import android.app.Activity;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.media.AudioFormat;
@@ -18,20 +17,8 @@ import com.github.axet.audiolibrary.app.Sound;
 import com.github.axet.audiolibrary.encoders.Encoder;
 import com.github.axet.audiolibrary.encoders.OnFlyEncoding;
 import com.github.axet.audiorecorder.BuildConfig;
-import com.github.axet.audiorecorder.R;
 
-import org.apache.commons.io.FileUtils;
-import org.apache.commons.io.FilenameUtils;
-import org.json.JSONException;
-
-import java.io.File;
-import java.io.IOException;
-import java.nio.ByteBuffer;
-import java.nio.ShortBuffer;
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import java.util.Locale;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 public class RecordingStorage {
@@ -78,7 +65,7 @@ public class RecordingStorage {
         info = new RawSamples.Info(format, sampleRate, Sound.getChannels(context));
     }
 
-    public void startRecording(int source) {
+    public void startRecording(final int source) {
         final SharedPreferences shared = android.preference.PreferenceManager.getDefaultSharedPreferences(context);
 
         sound.silent();
@@ -240,17 +227,20 @@ public class RecordingStorage {
                             }
                             session += samples;
 
-                            if (samplesTime - silence > 2 * sampleRate) { // 2 second of mic muted
-                                if (!silenceDetected) {
-                                    silenceDetected = true;
-                                    Post(MUTED, null);
-                                }
-                            } else {
-                                if (silenceDetected) {
-                                    silenceDetected = false;
-                                    Post(UNMUTED, null);
+                            if (source != Sound.SOURCE_INTERNAL_AUDIO) {
+                                if (samplesTime - silence > 2 * sampleRate) { // 2 second of mic muted
+                                    if (!silenceDetected) {
+                                        silenceDetected = true;
+                                        Post(MUTED, null);
+                                    }
+                                } else {
+                                    if (silenceDetected) {
+                                        silenceDetected = false;
+                                        Post(UNMUTED, null);
+                                    }
                                 }
                             }
+
                             diff = (now - start) * sampleRate / 1000; // number of samples we expect by this moment
                             if (diff - session > 2 * sampleRate) { // 2 second of silence / paused by os
                                 Post(PAUSED, null);
