@@ -514,11 +514,10 @@ public class MainActivity extends AppCompatThemeActivity {
                 return false;
             }
         });
-        searchView.setOnCloseListener(new SearchView.OnCloseListener() {
+        searchView.setOnCollapsedListener(new SearchView.OnCollapsedListener() {
             @Override
-            public boolean onClose() {
+            public void onCollapsed() {
                 recordings.searchClose();
-                return true;
             }
         });
 
