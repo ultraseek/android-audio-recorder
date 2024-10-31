@@ -22,6 +22,7 @@ import org.json.JSONObject;
 
 import java.io.File;
 import java.io.FilenameFilter;
+import java.io.IOException;
 import java.nio.charset.Charset;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -201,8 +202,8 @@ public class EncodingStorage extends HashMap<File, EncodingStorage.Info> {
         }, new Runnable() {
             @Override
             public void run() { // or error
-                Storage.delete(storage.getContext(), fly.targetUri); // fly has fd, delete target manually
                 try {
+                    Storage.delete(storage.getContext(), fly.targetUri); // fly has fd, delete target manually
                     Intent intent = new Intent()
                             .putExtra("in", encoder.in)
                             .putExtra("info", info.save().toString())

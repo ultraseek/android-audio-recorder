@@ -35,6 +35,7 @@ import android.widget.Toast;
 import com.github.axet.androidlibrary.activities.AppCompatThemeActivity;
 import com.github.axet.androidlibrary.preferences.AboutPreferenceCompat;
 import com.github.axet.androidlibrary.preferences.OptimizationPreferenceCompat;
+import com.github.axet.androidlibrary.preferences.ScreenlockPreference;
 import com.github.axet.androidlibrary.services.StorageProvider;
 import com.github.axet.androidlibrary.widgets.ErrorDialog;
 import com.github.axet.androidlibrary.widgets.OpenFileDialog;
@@ -54,6 +55,7 @@ import com.github.axet.audiorecorder.services.RecordingService;
 import org.json.JSONException;
 
 import java.io.File;
+import java.io.IOException;
 
 public class MainActivity extends AppCompatThemeActivity {
     public final static String TAG = MainActivity.class.getSimpleName();
@@ -398,7 +400,7 @@ public class MainActivity extends AppCompatThemeActivity {
 
     @Override
     public int getAppTheme() {
-        return AudioApplication.getTheme(this, R.style.RecThemeLight_NoActionBar, R.style.RecThemeDark_NoActionBar);
+        return AudioApplication.getTheme(this, R.style.RecThemeLight_NoActionBar, R.style.RecThemeDark_NoActionBar, R.style.RecThemeDarkBlack_NoActionBar);
     }
 
     @Override
@@ -488,8 +490,7 @@ public class MainActivity extends AppCompatThemeActivity {
 
         getMenuInflater().inflate(R.menu.menu_main, menu);
 
-        KeyguardManager myKM = (KeyguardManager) getSystemService(Context.KEYGUARD_SERVICE);
-        if (myKM.inKeyguardRestrictedInputMode())
+        if (ScreenlockPreference.isLocked(this))
             menu.findItem(R.id.action_settings).setVisible(false);
 
         MenuItem item = menu.findItem(R.id.action_show_folder);
@@ -513,11 +514,10 @@ public class MainActivity extends AppCompatThemeActivity {
                 return false;
             }
         });
-        searchView.setOnCloseListener(new SearchView.OnCloseListener() {
+        searchView.setOnCollapsedListener(new SearchView.OnCollapsedListener() {
             @Override
-            public boolean onClose() {
+            public void onCollapsed() {
                 recordings.searchClose();
-                return true;
             }
         });
 
@@ -636,7 +636,7 @@ public class MainActivity extends AppCompatThemeActivity {
                 if (Storage.permitted(MainActivity.this, permissions)) {
                     try {
                         storage.migrateLocalStorage();
-                    } catch (RuntimeException e) {
+                    } catch (RuntimeException | IOException e) {
                         ErrorDialog.Error(MainActivity.this, e);
                     }
                     recordings.load(false, null);

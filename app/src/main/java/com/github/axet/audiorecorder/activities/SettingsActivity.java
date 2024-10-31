@@ -60,7 +60,7 @@ public class SettingsActivity extends AppCompatSettingsThemeActivity implements 
 
     @Override
     public int getAppTheme() {
-        return AudioApplication.getTheme(this, R.style.RecThemeLight, R.style.RecThemeDark);
+        return AudioApplication.getTheme(this, R.style.RecThemeLight, R.style.RecThemeDark, R.style.RecThemeDarkBlack);
     }
 
     @Override

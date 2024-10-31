@@ -16,4 +16,4 @@ If you want to translate 'Audio Recorder' to your language  please read this:
 
 # Screenshots
 
-![shot](/docs/shot.png)
+![screenshot1](./metadata/screenshots/screenshot1.png)

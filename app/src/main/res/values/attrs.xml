@@ -28,7 +28,7 @@
 
     <string-array name="audioformat_text">
         <item>16-bit PCM</item>
-        <item>24-bit PCM (float)</item>
+        <item>32-bit float</item>
     </string-array>
 
     <string-array name="audioformat_values" translatable="false">
